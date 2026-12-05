@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Does swapping TRAIL and ALL SHORTEST change a GQL answer?</title>
+  <meta name="description" content="An independent reading and extension of Graph Pattern Matching in GQL and SQL/PGQ: what the paper defines, what our evaluator reproduced, and how often the restrictor and selector order changed answers on our random graphs.">
+  <script type="module" crossorigin src="/gpml-restrictor-selector-order/assets/main-Dj46-Xgm.js"></script>
+  <link rel="stylesheet" crossorigin href="/gpml-restrictor-selector-order/assets/main-CRZZ8qIQ.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="paper-line">Independent study of <cite>Graph Pattern Matching in GQL and SQL/PGQ</cite> (arXiv 2112.06217)</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded. The page needs data.json, which sits beside this page; check the connection or reload.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="opening" aria-labelledby="title">
+        <div class="opening-text">
+          <h1 id="title">Does swapping TRAIL and ALL SHORTEST change a GQL answer?</h1>
+          <p class="lede">GQL and SQL/PGQ match path patterns with a restrictor, such as TRAIL (no transfer used twice), and a selector, such as ALL SHORTEST. The paper fixes the order: the restrictor applies while matching and the selector picks from what is left. We asked how often the opposite order would give a different answer.</p>
+          <h2>What the paper showed, on its Figure 1 bank graph</h2>
+          <p>For Dave to Aretha to Mike, trail first returns two bindings. The single shortest walk repeats a transfer, so picking shortest walks first and then keeping trails returns none. The order matters on that example.</p>
+          <h2>What we found, on our random 6-node graphs</h2>
+          <p data-claim="C1"></p>
+          <p data-claim="C2"></p>
+          <p class="control" data-claim="C3"></p>
+        </div>
+        <aside class="saved" aria-labelledby="saved-title">
+          <h2 id="saved-title">Saved case</h2>
+          <p id="saved-name" class="mono"></p>
+          <div id="saved-tally" class="tally" aria-hidden="true"></div>
+          <p id="saved-caption" class="caption"></p>
+          <button id="open-saved" type="button" class="primary">Open this graph on the bench</button>
+        </aside>
+      </section>
+
+      <section class="halves" aria-label="The paper and our study">
+        <article class="half" aria-labelledby="paper-title">
+          <h2 id="paper-title">The paper: GPML path semantics on the Figure 1 bank graph</h2>
+          <p><strong>What it set out to do.</strong> Give one precise semantics for graph pattern matching shared by the GQL standard and SQL/PGQ, so that every query has a defined, finite answer.</p>
+          <p><strong>Method in plain terms.</strong> A pattern is matched to paths in a property graph. Restrictors (TRAIL, ACYCLIC, SIMPLE) prune paths during matching; selectors (ANY SHORTEST, ALL SHORTEST) then choose among the matches; results are deduplicated and alternation can keep a multiset. The paper works each rule through a small graph of bank accounts and transfers.</p>
+          <h3>Dave to Aretha to Mike, two orders</h3>
+          <p class="caption">Trail first (the paper's order): both bindings our evaluator returns.</p>
+          <div id="walks-trail" class="walks"></div>
+          <p class="caption">Shortest first: the one shortest walk. Transfer <span class="mono">t5</span> appears twice (doubled link), so a later trail filter drops it and nothing is left.</p>
+          <div id="walks-short" class="walks"></div>
+          <h3>How close our reproduction came</h3>
+          <p data-claim="C4"></p>
+          <p>The authors released no code, so every count here is from our own evaluator, run on our transcription of Figure 1.</p>
+        </article>
+        <article class="half" aria-labelledby="study-title">
+          <h2 id="study-title">Our study: swapping the order on random 6-node graphs</h2>
+          <p><strong>The extension.</strong> On each random directed multigraph we ran the two-segment pattern <span class="mono">s -&gt;* w -&gt;* t</span> both ways, TRAIL then ALL SHORTEST and ALL SHORTEST then TRAIL, and counted tuples whose answers differed. Sparse and dense graphs were compared under a protocol sealed before the run.</p>
+          <p data-claim="C1"></p>
+          <p data-claim="C2"></p>
+          <p>The sealed target was a lower interval bound above zero. It was missed, and the interval also reaches past the equivalence margin, so these graphs neither show that density raises the rate nor that it does not. The development slice had suggested a larger dense rate than the sealed cohort gave, so the cohort was too small.</p>
+          <p class="control" data-claim="C3"></p>
+          <p data-claim="C6"></p>
+          <h3>Where our reading of Figure 1 differs (Section 5.2 example)</h3>
+          <p data-claim="C5"></p>
+          <p class="caption">Printed in the paper as the only solution:</p>
+          <div id="walks-paper52" class="walks"></div>
+          <p class="caption">Our shortest solution, through <span class="mono">t6</span>:</p>
+          <div id="walks-ours52" class="walks"></div>
+          <p>This is a difference in reading the figure, not in the semantics: we assigned the ids of transfers t4 to t8 by box position, and the authors may have drawn or numbered them differently.</p>
+        </article>
+      </section>
+
+      <section id="bench" class="bench" aria-labelledby="bench-title" tabindex="-1">
+        <h2 id="bench-title">Graph bench: our random 6-node graphs, two-segment pattern</h2>
+        <p class="caption">Pick a graph from the run, read its counts, compare it with a second graph and export the pair. Every count is the saved row for that graph in results/extension/progress.jsonl.</p>
+        <div class="bench-grid">
+          <div class="controls">
+            <fieldset>
+              <legend>Condition</legend>
+              <label><input type="radio" name="condition" value="sparse"> Sparse</label>
+              <label><input type="radio" name="condition" value="dense"> Dense</label>
+            </fieldset>
+            <label class="field">Graph (seed)
+              <select id="seed"></select>
+            </label>
+            <div class="row">
+              <button id="prev" type="button">Previous</button>
+              <button id="next" type="button">Next</button>
+            </div>
+            <div class="row">
+              <button id="play" type="button">Step through graphs with changed answers</button>
+              <button id="pause" type="button">Pause</button>
+              <button id="reset" type="button">Reset</button>
+            </div>
+            <p class="caption">Playback: <span id="playstate">paused</span></p>
+            <label class="field">Compare with
+              <select id="compare"></select>
+            </label>
+            <button id="export" type="button" class="primary">Export this comparison</button>
+          </div>
+          <div class="evidence">
+            <h3 id="ev-title" class="mono"></h3>
+            <div id="ev-tally" class="tally" aria-hidden="true"></div>
+            <p id="ev-tally-caption" class="caption"></p>
+            <dl id="ev-list" class="pair-list"></dl>
+            <h3>Compared</h3>
+            <div class="scroll-region" role="region" aria-label="Comparison table" tabindex="0">
+              <table id="cmp-table"></table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chart" aria-labelledby="chart-title">
+        <h2 id="chart-title">Per-graph rate of changed answers, our random 6-node graphs</h2>
+        <p class="caption">One dot per graph: discordant two-segment tuples divided by eligible ones. Graphs with equal rates stack. The tick on each row is the condition mean; the outlined dot is the graph open on the bench.</p>
+        <figure>
+          <div id="strip"></div>
+          <figcaption id="strip-caption" class="caption"></figcaption>
+          <dl id="strip-legend" class="pair-list legend"></dl>
+        </figure>
+      </section>
+
+      <section class="more" aria-label="Details">
+        <details>
+          <summary>Methods</summary>
+          <p>Our evaluator is a stdlib Python implementation of the paper's Section 5 and 6 rules for directed chain patterns. Each random graph has 6 nodes; sparse and dense graphs differ in edge count. A tuple (s, w, t) is eligible when both orders are defined for it; it is discordant when the two orders return different sets of paths. The single-segment pattern <span class="mono">s -&gt;* t</span> is the control: a shortest walk between two nodes never repeats an edge, so its two orders must agree.</p>
+        </details>
+        <details>
+          <summary>Reproduction on Figure 1</summary>
+          <p data-claim="C4"></p>
+          <p>The closing Section 5.1 example names an owner, Natalia, who is not in Figure 1; read with Charles, the owner of the starting account, it matches the printed path. Under ACYCLIC our evaluator keeps none of the Section 6 bindings, since each starts and ends its loop at the same account; the paper does not state that count.</p>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <p>Directed chain patterns, TRAIL and ALL SHORTEST only, on small uniform random multigraphs at two densities. Nothing here covers undirected edges, other restrictors or selectors, labelled or real graphs, or any vendor implementation of GQL or SQL/PGQ. The validator checks arithmetic and structure, not the evaluator's per-tuple answers.</p>
+        </details>
+        <details>
+          <summary>Evidence</summary>
+          <ul id="claims-list" class="claims"></ul>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <p>Paper: Alin Deutsch, Nadime Francis, Alastair Green, Keith Hare, Bei Li, Leonid Libkin, Tobias Lindaaker, Victor Marsault, Wim Martens, Jan Michels, Filip Murlak, Stefan Plantikow, Petra Selmer, Hannes Voigt, Oskar van Rest, Domagoj Vrgo&ccaron;, Mingxi Wu and Fred Zemke (author list from the paper's source files), "Graph Pattern Matching in GQL and SQL/PGQ", arXiv 2112.06217, CC BY 4.0. Figure 1 ids are taken from its source files. No author code was used. Review checklist adapted from Unslop by Damir Sokolovsky, CC BY 4.0.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Graph Pattern Matching in GQL and SQL/PGQ; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/gpml-restrictor-selector-order">Source and supplied research evidence</a></p></body>
+</html>

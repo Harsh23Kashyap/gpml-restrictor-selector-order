@@ -1,0 +1,124 @@
+{
+ "pairs": [
+  {
+   "name": "light ink on bg",
+   "fg": "#1f2523",
+   "bg": "#f4f6f3",
+   "kind": "text"
+  },
+  {
+   "name": "light muted on bg",
+   "fg": "#4b5450",
+   "bg": "#f4f6f3",
+   "kind": "text"
+  },
+  {
+   "name": "light accent text on bg",
+   "fg": "#7f5000",
+   "bg": "#f4f6f3",
+   "kind": "text"
+  },
+  {
+   "name": "light accent mark on bg",
+   "fg": "#bb7700",
+   "bg": "#f4f6f3",
+   "kind": "ui"
+  },
+  {
+   "name": "light chart line on bg",
+   "fg": "#79827e",
+   "bg": "#f4f6f3",
+   "kind": "ui"
+  },
+  {
+   "name": "light ink on panel",
+   "fg": "#1f2523",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light muted on panel",
+   "fg": "#4b5450",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light accent text on panel",
+   "fg": "#7f5000",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light accent mark on panel",
+   "fg": "#bb7700",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light chart line on panel",
+   "fg": "#79827e",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "dark ink on bg",
+   "fg": "#e4e9e6",
+   "bg": "#161a19",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on bg",
+   "fg": "#a8b1ad",
+   "bg": "#161a19",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent text on bg",
+   "fg": "#e7b45a",
+   "bg": "#161a19",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent mark on bg",
+   "fg": "#d99a2b",
+   "bg": "#161a19",
+   "kind": "ui"
+  },
+  {
+   "name": "dark chart line on bg",
+   "fg": "#7f8985",
+   "bg": "#161a19",
+   "kind": "ui"
+  },
+  {
+   "name": "dark ink on panel",
+   "fg": "#e4e9e6",
+   "bg": "#1f2423",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on panel",
+   "fg": "#a8b1ad",
+   "bg": "#1f2423",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent text on panel",
+   "fg": "#e7b45a",
+   "bg": "#1f2423",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent mark on panel",
+   "fg": "#d99a2b",
+   "bg": "#1f2423",
+   "kind": "ui"
+  },
+  {
+   "name": "dark chart line on panel",
+   "fg": "#7f8985",
+   "bg": "#1f2423",
+   "kind": "ui"
+  }
+ ]
+}

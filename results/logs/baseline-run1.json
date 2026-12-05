@@ -1,0 +1,152 @@
+{
+ "5.1 unrestricted Dave->*Aretha, walks up to 20 edges": 203,
+ "5.1 TRAIL Dave->*Aretha": 3,
+ "5.1 TRAIL Dave->*Aretha paths": [
+  [
+   "a6",
+   "t5",
+   "a3",
+   "t2",
+   "a2"
+  ],
+  [
+   "a6",
+   "t5",
+   "a3",
+   "t7",
+   "a5",
+   "t8",
+   "a1",
+   "t1",
+   "a3",
+   "t2",
+   "a2"
+  ],
+  [
+   "a6",
+   "t6",
+   "a5",
+   "t8",
+   "a1",
+   "t1",
+   "a3",
+   "t2",
+   "a2"
+  ]
+ ],
+ "5.1 ACYCLIC Dave->*Aretha": 2,
+ "5.1 ANY SHORTEST Dave->*Aretha": [
+  [
+   "a6",
+   "t5",
+   "a3",
+   "t2",
+   "a2"
+  ]
+ ],
+ "5.1 ALL SHORTEST TRAIL Dave->*Aretha->*Mike": 2,
+ "5.1 ALL SHORTEST TRAIL Dave->*Aretha->*Mike lengths": [
+  7,
+  7
+ ],
+ "5.1 ALL SHORTEST TRAIL Dave->*Aretha->*Mike paths": [
+  [
+   "a6",
+   "t5",
+   "a3",
+   "t2",
+   "a2",
+   "t3",
+   "a4",
+   "t4",
+   "a6",
+   "t6",
+   "a5",
+   "t8",
+   "a1",
+   "t1",
+   "a3"
+  ],
+  [
+   "a6",
+   "t6",
+   "a5",
+   "t8",
+   "a1",
+   "t1",
+   "a3",
+   "t2",
+   "a2",
+   "t3",
+   "a4",
+   "t4",
+   "a6",
+   "t5",
+   "a3"
+  ]
+ ],
+ "5.1 ALL SHORTEST walks Dave->*Aretha->*Mike, then keep trails": 0,
+ "5.1 closing example read with p=Charles (a5): ALL SHORTEST": [
+  [
+   "a5",
+   "t8",
+   "a1",
+   "t1",
+   "a3",
+   "t7",
+   "a5",
+   "t8",
+   "a1"
+  ]
+ ],
+ "5.1 closing example read with p=Charles (a5): TRAIL": 0,
+ "5.1 closing example as printed, p=Natalia": 0,
+ "5.2 prefilter ALL SHORTEST Scott->+blocked->+Charles": [
+  [
+   "a1",
+   "t1",
+   "a3",
+   "t2",
+   "a2",
+   "t3",
+   "a4",
+   "t4",
+   "a6",
+   "t6",
+   "a5"
+  ]
+ ],
+ "5.2 postfilter selector output": [
+  [
+   "a1",
+   "t1",
+   "a3",
+   "t7",
+   "a5"
+  ]
+ ],
+ "5.2 postfilter after WHERE q.isBlocked='yes'": 0,
+ "6 TRAIL transfer counts n with matches": [
+  4,
+  7
+ ],
+ "6 TRAIL annotated path bindings": 4,
+ "6 TRAIL reduced after dedup": 2,
+ "6 TRAIL multiset alternation": 4,
+ "6 ACYCLIC annotated path bindings": 0,
+ "6 ALL SHORTEST reduced": [
+  [
+   "a4",
+   "t4",
+   "a6",
+   "t5",
+   "a3",
+   "t2",
+   "a2",
+   "t3",
+   "a4",
+   "li4",
+   "c2"
+  ]
+ ]
+}

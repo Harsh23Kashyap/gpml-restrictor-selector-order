@@ -1,0 +1,22 @@
+{
+ "query": "ALL SHORTEST walks Dave ->* Aretha ->* Mike (no restrictor)",
+ "walks": [
+  {
+   "path": [
+    "a6",
+    "t5",
+    "a3",
+    "t2",
+    "a2",
+    "t3",
+    "a4",
+    "t4",
+    "a6",
+    "t5",
+    "a3"
+   ],
+   "edges": 5,
+   "is_trail": false
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+  "paper": {
+    "title": "Graph Pattern Matching in GQL and SQL/PGQ",
+    "version": "arXiv 2112.06217v1",
+    "url": "https://arxiv.org/abs/2112.06217",
+    "pdf_sha256": "7858f7f6ed28f63f872f3b9b0aa59921553b2d99d9048269ac3b3cefab8055f2"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 Property Graphs (Figure 1 graph and Figure 2 tables)",
+    "5 Assuring Termination (5.1 Restrictors and Selectors; 5.2 and 5.3 skimmed in PDF page range read)",
+    "6 Execution Model by Example (6.1 to 6.6)",
+    "7 Looking Forward (7.1 Standards Process, 7.2 Research Questions)"
+  ],
+  "pages_total": 34,
+  "pages_read": 18,
+  "pages_skimmed": 16,
+  "pages_read_list": "1-5, 17-29 (read from the arXiv LaTeX source of these sections; PDF page map from pdftotext)",
+  "pages_skimmed_list": "6-16 (Sections 3 and 4), 30-34 (Related Work, references)",
+  "figures_total": 10,
+  "figures_inspected": [
+    "Figure 1 (example property graph; read from TikZ source, not as an image)",
+    "Figure 2 (tabular representation; source)",
+    "Figure 7 (table of restrictors; source)",
+    "Figure 8 (table of selectors; source)",
+    "Figure 9 (query outputs diagram; source)",
+    "Figure 10 (SQL/PGQ and GQL timeline; source)"
+  ],
+  "code": {
+    "repo": "none released",
+    "commit": "",
+    "license": "",
+    "files_read": []
+  },
+  "excluded": [
+    {"path": "src/sample-authordraft.tex, src/sample-lualatex.tex, src/sample-sigconf.tex", "reason": "ACM template samples bundled in the arXiv source, not part of the paper"},
+    {"path": "src/qt.tex, src/concl.tex", "reason": "commented out of main.tex"}
+  ],
+  "open_questions": [
+    "Section 5.1 closing example names an account owner 'Natalia', but Figure 1 gives a5 the owner 'Charles'; which owner the query intends is unclear.",
+    "The Figure 1 edge list (isLocatedIn, hasPhone, signInWithIP and Transfer endpoints) must be extracted from the TikZ \\path statements and checked against the rendered figure image before the evaluator is built.",
+    "Figure 1 was read from TikZ source only; render PDF page 4 and inspect it as an image at the next stage."
+  ]
+}

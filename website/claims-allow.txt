@@ -1,0 +1,7 @@
+# Structural numbers shown on the page that are not measurements
+# arXiv identifier of the paper
+2112.06217
+# CC BY license version
+4.0
+# section number of the paper
+5.1

@@ -1,0 +1,19 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-098-prefs"],
+  "steps": [
+    {"name": "choose sparse condition", "actions": [{"click": "input[name=condition][value=sparse]"}], "expect": [{"text": ["#ev-title", "Sparse graph, seed"]}]},
+    {"name": "choose sparse seed 30", "actions": [{"select": ["#seed", "sparse:30"]}], "expect": [{"text": ["#ev-tally-caption", "^4 of 96 eligible"]}, {"count": ["#ev-tally .cell.hit", 4]}]},
+    {"name": "compare with dense seed 41", "actions": [{"select": ["#compare", "dense:41"]}], "expect": [{"text": ["#cmp-table", "Dense graph, seed 41"]}]},
+    {"name": "next graph", "actions": [{"click": "#next"}], "expect": [{"text": ["#ev-title", "Sparse graph, seed 31"]}]},
+    {"name": "open saved case", "actions": [{"click": "#open-saved"}], "expect": [{"text": ["#ev-title", "Dense graph, seed 41"]}]},
+    {"name": "open methods", "actions": [{"click": "details summary"}], "expect": [{"visible": "details[open] p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}

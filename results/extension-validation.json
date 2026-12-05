@@ -1,0 +1,165 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension/progress.jsonl": "a55c38b577ebba662b363bb85b756c263dc0e717682c3a87f91beceef6fe3f95",
+  "results/extension/summary.json": "4e05a97870d4c4b0711da783703bbfdcc9cc57356da1f41939822d54c79355a5"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "98 rows",
+   "ok": true,
+   "detail": "98 rows"
+  },
+  {
+   "name": "sparse: seeds 0..48 once each, ascending",
+   "ok": true,
+   "detail": "49 rows"
+  },
+  {
+   "name": "dense: seeds 0..48 once each, ascending",
+   "ok": true,
+   "detail": "49 rows"
+  },
+  {
+   "name": "only the two sealed conditions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file order sparse block then dense block",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "per-row identities 0 <= discordant <= eligible <= cap and rate = discordant/eligible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "summary.graphs equals recomputation (exact)",
+   "ok": true,
+   "detail": "reported {'sparse': 49, 'dense': 49}, recomputed {'sparse': 49, 'dense': 49}"
+  },
+  {
+   "name": "summary.mean_rate equals recomputation (exact)",
+   "ok": true,
+   "detail": "reported {'sparse': 0.0034250116669620576, 'dense': 0.005782650013227735}, recomputed {'sparse': 0.0034250116669620576, 'dense': 0.005782650013227735}"
+  },
+  {
+   "name": "summary.discordant_total equals recomputation (exact)",
+   "ok": true,
+   "detail": "reported {'sparse': 9, 'dense': 28}, recomputed {'sparse': 9, 'dense': 28}"
+  },
+  {
+   "name": "summary.eligible_total equals recomputation (exact)",
+   "ok": true,
+   "detail": "reported {'sparse': 1288, 'dense': 4088}, recomputed {'sparse': 1288, 'dense': 4088}"
+  },
+  {
+   "name": "summary.one_segment_discordant_total equals recomputation (exact)",
+   "ok": true,
+   "detail": "reported 0, recomputed 0"
+  },
+  {
+   "name": "summary.difference_dense_minus_sparse equals recomputation (exact)",
+   "ok": true,
+   "detail": "reported 0.0023576383462656776, recomputed 0.0023576383462656776"
+  },
+  {
+   "name": "summary.normal_ci95 equals recomputation (exact)",
+   "ok": true,
+   "detail": "reported [-0.0019703707929761157, 0.0066856474855074705], recomputed [-0.0019703707929761157, 0.0066856474855074705]"
+  },
+  {
+   "name": "summary.bootstrap_ci95 equals recomputation (exact)",
+   "ok": true,
+   "detail": "reported [-0.0017490359725257313, 0.0068478646579064086], recomputed [-0.0017490359725257313, 0.0068478646579064086]"
+  },
+  {
+   "name": "no graph dropped",
+   "ok": true,
+   "detail": "{'sparse': 0, 'dense': 0}"
+  },
+  {
+   "name": "mechanism check: 0 single-segment discordant tuples",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dense discordant floor >= 10",
+   "ok": true,
+   "detail": "28"
+  },
+  {
+   "name": "protocol verdict",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "sealed files unchanged (sha256)",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two dense rows",
+   "rejected": true
+  },
+  {
+   "name": "score change: one dense discordant count minus 1",
+   "rejected": true
+  },
+  {
+   "name": "membership change: dense seed 11 replaced by dev seed 1000",
+   "rejected": true
+  },
+  {
+   "name": "membership change: one dense row removed",
+   "rejected": true
+  },
+  {
+   "name": "label flip: sparse seed 10 labelled dense",
+   "rejected": true
+  },
+  {
+   "name": "score change: one rate edited, counts kept",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.0023576383462656776,
+  "graphs": {
+   "sparse": 49,
+   "dense": 49
+  },
+  "dropped_graphs": {
+   "sparse": 0,
+   "dense": 0
+  },
+  "mean_rate": {
+   "sparse": 0.0034250116669620576,
+   "dense": 0.005782650013227735
+  },
+  "discordant_total": {
+   "sparse": 9,
+   "dense": 28
+  },
+  "eligible_total": {
+   "sparse": 1288,
+   "dense": 4088
+  },
+  "one_segment_discordant_total": 0,
+  "difference_dense_minus_sparse": 0.0023576383462656776,
+  "normal_ci95": [
+   -0.0019703707929761157,
+   0.0066856474855074705
+  ],
+  "bootstrap_ci95": [
+   -0.0017490359725257313,
+   0.0068478646579064086
+  ],
+  "verdict": "inconclusive"
+ }
+}

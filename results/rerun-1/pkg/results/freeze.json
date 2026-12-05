@@ -1,0 +1,15 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-01T23:31:22+0530",
+ "files": {
+  "PROTOCOL.md": "56a77203ac7dcd2a870fe7546672d19e51a9332f6981af9e2706e6f0b3bc8c53",
+  "environment/pyproject.toml": "17f9a44d93e8d5d90c1419912a638627a98ed6fc580648d3bf775a4cf06aeb7d",
+  "environment/uv.lock": "dbb31c872891215526cbf929d5d73c1da8a6ecf69549241b6a752a734aa226b7",
+  "scripts/run_extension.py": "fcf60fb66db82b5b5813ab21f4bc19523d8d77b1a80ea1f011ba93218df89e91",
+  "src/gpml/__init__.py": "2270e9c0b5fa564d37b62732a9f98bda99353f5bdbd664f4d951151519d52116",
+  "src/gpml/claims.py": "796374604d1c0d19574e333820e2cd24d291fffe5fac915e01d480ae741d1b70",
+  "src/gpml/extension.py": "a5032dcf6268acbcfa828bd0d5bcbc9f735d111e5d4d3cea8b2525f18cd02367",
+  "src/gpml/figure1.py": "68660e3b6add6ba74b7e98e2dc945e03c968e6c9a7f51f11794cb13d560738ad",
+  "tests/test_gpml.py": "2c9c98b5d7df0dc03058e4be473c086e02461f45eaefc4594a9d355b003c3a12"
+ }
+}

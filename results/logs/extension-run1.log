@@ -1,0 +1,32 @@
+rc 0 timed_out False seconds 610.767
+{
+ "graphs": {
+  "sparse": 49,
+  "dense": 49
+ },
+ "mean_rate": {
+  "sparse": 0.0034250116669620576,
+  "dense": 0.005782650013227735
+ },
+ "discordant_total": {
+  "sparse": 9,
+  "dense": 28
+ },
+ "eligible_total": {
+  "sparse": 1288,
+  "dense": 4088
+ },
+ "one_segment_discordant_total": 0,
+ "difference_dense_minus_sparse": 0.0023576383462656776,
+ "normal_ci95": [
+  -0.0019703707929761157,
+  0.0066856474855074705
+ ],
+ "bootstrap_ci95": [
+  -0.0017490359725257313,
+  0.0068478646579064086
+ ]
+}
+
+
+exit 0

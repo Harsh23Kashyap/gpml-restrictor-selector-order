@@ -1,0 +1,123 @@
+{
+ "sparse": {
+  "graphs": 10,
+  "graphs_with_eligible_two_segment": 10,
+  "mean_rate": 0.003125,
+  "sd_rate": 0.009882117688026186,
+  "one_segment_discordant_total": 0,
+  "seconds": 1.09,
+  "per_graph_two_segment": [
+   {
+    "eligible": 48,
+    "discordant": 0,
+    "rate": 0.0
+   },
+   {
+    "eligible": 20,
+    "discordant": 0,
+    "rate": 0.0
+   },
+   {
+    "eligible": 40,
+    "discordant": 0,
+    "rate": 0.0
+   },
+   {
+    "eligible": 52,
+    "discordant": 0,
+    "rate": 0.0
+   },
+   {
+    "eligible": 32,
+    "discordant": 0,
+    "rate": 0.0
+   },
+   {
+    "eligible": 44,
+    "discordant": 0,
+    "rate": 0.0
+   },
+   {
+    "eligible": 69,
+    "discordant": 0,
+    "rate": 0.0
+   },
+   {
+    "eligible": 64,
+    "discordant": 2,
+    "rate": 0.03125
+   },
+   {
+    "eligible": 27,
+    "discordant": 0,
+    "rate": 0.0
+   },
+   {
+    "eligible": 47,
+    "discordant": 0,
+    "rate": 0.0
+   }
+  ]
+ },
+ "dense": {
+  "graphs": 10,
+  "graphs_with_eligible_two_segment": 10,
+  "mean_rate": 0.014806187512195269,
+  "sd_rate": 0.014696095716462694,
+  "one_segment_discordant_total": 0,
+  "seconds": 143.42,
+  "per_graph_two_segment": [
+   {
+    "eligible": 80,
+    "discordant": 0,
+    "rate": 0.0
+   },
+   {
+    "eligible": 77,
+    "discordant": 0,
+    "rate": 0.0
+   },
+   {
+    "eligible": 110,
+    "discordant": 1,
+    "rate": 0.00909090909090909
+   },
+   {
+    "eligible": 80,
+    "discordant": 1,
+    "rate": 0.0125
+   },
+   {
+    "eligible": 120,
+    "discordant": 2,
+    "rate": 0.016666666666666666
+   },
+   {
+    "eligible": 73,
+    "discordant": 3,
+    "rate": 0.0410958904109589
+   },
+   {
+    "eligible": 80,
+    "discordant": 2,
+    "rate": 0.025
+   },
+   {
+    "eligible": 116,
+    "discordant": 1,
+    "rate": 0.008620689655172414
+   },
+   {
+    "eligible": 114,
+    "discordant": 4,
+    "rate": 0.03508771929824561
+   },
+   {
+    "eligible": 80,
+    "discordant": 0,
+    "rate": 0.0
+   }
+  ]
+ },
+ "graphs_per_condition_for_halfwidth_0.03": 2
+}
