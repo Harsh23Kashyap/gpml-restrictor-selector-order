@@ -63,12 +63,12 @@ button[hidden] { display: none; }
 .bench:focus { outline: none; }
 .bench:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 .bench-grid { display: grid; gap: 2rem 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); align-items: start; }
-.controls { display: grid; gap: 1rem; }
+.controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 fieldset { border: 1px solid var(--hair); border-radius: 6px; padding: 0.75rem 1rem; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 legend { font-family: var(--head); padding: 0 0.25rem; }
 fieldset label { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; }
 input[type=radio] { min-height: auto; width: 1.125rem; height: 1.125rem; accent-color: var(--ink); }
-.field { display: grid; gap: 0.25rem; font-family: var(--head); }
+.field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem; font-family: var(--head); }
 .field select { font-family: var(--mono); font-size: 0.875rem; max-width: 100%; }
 .row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .evidence { background: var(--panel); border: 1px solid var(--hair); border-radius: 6px; padding: 1.5rem; }
@@ -113,7 +113,7 @@ footer p { margin: 0 0 0.25rem; }
 /* Enlarged-text and layout-shift fixes found by QA */
 main { min-height: 100vh; }
 .controls > *, fieldset, .field, .field select { min-width: 0; }
-.field select { width: 100%; }
+.field select { width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .evidence .pair-list { grid-template-columns: minmax(0, 1fr); gap: 0 1rem; }
 .evidence .pair-list dd { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
 @media (max-width: 40rem) {

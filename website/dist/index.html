@@ -6,8 +6,6 @@
   <meta name="robots" content="noindex">
   <title>Does swapping TRAIL and ALL SHORTEST change a GQL answer?</title>
   <meta name="description" content="An independent reading and extension of Graph Pattern Matching in GQL and SQL/PGQ: what the paper defines, what our evaluator reproduced, and how often the restrictor and selector order changed answers on our random graphs.">
-  <script type="module" crossorigin src="/gpml-restrictor-selector-order/assets/main-Dj46-Xgm.js"></script>
-  <link rel="stylesheet" crossorigin href="/gpml-restrictor-selector-order/assets/main-CRZZ8qIQ.css">
 <style id="study-focus-visibility">
 @layer study-focus-visibility {
   :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
@@ -17,6 +15,8 @@
   }
 }
 </style>
+  <script type="module" crossorigin src="/gpml-restrictor-selector-order/assets/main-61vo1r4Y.js"></script>
+  <link rel="stylesheet" crossorigin href="/gpml-restrictor-selector-order/assets/main-C7IaKvsL.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +26,7 @@
   <main id="main">
     <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
     <div id="error" class="error" hidden>
-      <p>The saved results could not be loaded. The page needs data.json, which sits beside this page; check the connection or reload.</p>
+      <p>The saved results couldn’t load. Check your connection, then try again.</p>
       <button id="retry" type="button">Retry</button>
     </div>
     <div id="app" hidden>
@@ -34,9 +34,9 @@
         <div class="opening-text">
           <h1 id="title">Does swapping TRAIL and ALL SHORTEST change a GQL answer?</h1>
           <p class="lede">GQL and SQL/PGQ match path patterns with a restrictor, such as TRAIL (no transfer used twice), and a selector, such as ALL SHORTEST. The paper fixes the order: the restrictor applies while matching and the selector picks from what is left. We asked how often the opposite order would give a different answer.</p>
-          <h2>What the paper showed, on its Figure 1 bank graph</h2>
+          <h2>What happens on the paper’s bank graph</h2>
           <p>For Dave to Aretha to Mike, trail first returns two bindings. The single shortest walk repeats a transfer, so picking shortest walks first and then keeping trails returns none. The order matters on that example.</p>
-          <h2>What we found, on our random 6-node graphs</h2>
+          <h2>What we found on random 6-node graphs</h2>
           <p data-claim="C1"></p>
           <p data-claim="C2"></p>
           <p class="control" data-claim="C3"></p>
