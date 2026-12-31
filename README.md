@@ -1,5 +1,7 @@
 # Restrictor and selector order in GPML
 
+[Study website](https://harsh23kashyap.github.io/gpml-restrictor-selector-order/)
+
 A small study of "Graph Pattern Matching in GQL and SQL/PGQ" (Deutsch et al., arXiv 2112.06217v1, CC BY 4.0). The authors released no code, so everything here runs on our own Python evaluator of the pattern semantics the paper defines.
 
 ## Question
