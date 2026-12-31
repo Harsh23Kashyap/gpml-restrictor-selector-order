@@ -52,4 +52,4 @@ Site: `cd website && npm ci && npm run build && npm run check`, then `npm run pr
 
 Our code is MIT (`LICENSE`). The paper is CC BY 4.0; its Figure 1 ids and printed paths are quoted with attribution. See `THIRD_PARTY_NOTICES.md` and `DATA_AND_LICENSES.md`.
 
-Written with AI assistance. This project is not affiliated with or endorsed by the paper's authors or their institutions.
+This project is not affiliated with or endorsed by the paper's authors or their institutions.
