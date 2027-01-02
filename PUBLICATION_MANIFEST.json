@@ -1,5 +1,5 @@
 {
-  ".github/workflows/pages.yml": "790b40a071990a9f633067fe49449039724d56be42e5e09ce9781d6f8db3590b",
+  ".github/workflows/pages.yml": "1a62b53144c7ccecbd00146d1ffe83501e797d00f761f17ad961c3bff93178e5",
   ".gitignore": "8e3001c724403c3c107f6fff96d16009bbaae72e529c9b3eb1785ef171978e98",
   "BASELINE_FIDELITY.md": "b73fb15a1d1560d3364afcb95e416248818fb5c7976c3ba649d0eed352072e5d",
   "CLAIMS.md": "f312ff9e8d2b7c34e65701186289284e278dc52c3e3b07cbdd2220048c3aaefe",
@@ -50,6 +50,7 @@
   "qa/screenshots/tablet-expanded.png": "b41f2cb7c9af903fe81769d07b686b877da238bd7ecda8066a2e002b3a71ae51",
   "qa/screenshots/tablet-home.png": "4236b653783b438b7d72f93da718fbf0ebbebe11bd18ef8e894d22475dfbe642",
   "qa/screenshots/tablet-text-200.png": "6a3d3d15ff7c1483a62badf1f5175313ca36a392ff333264fbdac355ef9cc316",
+  "release/opening.py": "64f1d629c5172e81c70aeebc3b2ab38ae439411bb43cf0d1fe8cb1ed9d2b2040",
   "release/verify.py": "4dddb44549589b28e14b90a87138a8e1647ea6cc56c257990470101011a4411b",
   "results/exposure-ledger.md": "08d9d035f12fdcd7cd706999612054bbf95994c2ff8b3cf9e45736304ce5b082",
   "results/extension-validation.json": "55744dbafbde6eab7f79033d9e43ee0bda2f947dee663b9ad5f5970bda23d014",
