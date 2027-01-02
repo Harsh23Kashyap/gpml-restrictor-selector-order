@@ -154,12 +154,19 @@ function renderEvidence(): void {
   table.innerHTML = `${head}<tbody>${line(g)}${line(compared)}</tbody>`;
 }
 
+const compactStrip = matchMedia("(max-width: 640px)");
+
 function renderStrip(): void {
-  const width = 720, rowH = 130, left = 70, right = 40, top = 16;
+  const compact = compactStrip.matches;
+  const width = compact ? 270 : 720;
+  const left = compact ? 26 : 70;
+  const right = compact ? 28 : 40;
+  const rowH = 130, top = 16;
   const max = Math.max(...data.graphs.map((g) => g.two_rate));
   const x = (v: number) => left + (v / max) * (width - left - right);
   const svg = document.createElementNS(SVG, "svg");
   svg.setAttribute("viewBox", `0 0 ${width} ${top + rowH * 2 + 56}`);
+  svg.classList.toggle("compact-strip", compact);
   svg.setAttribute("role", "img");
   const sparse = data.summary.mean_rate.sparse, dense = data.summary.mean_rate.dense;
   svg.setAttribute("aria-label", `Dot strip of per-graph rates. Sparse mean ${rate(sparse)}, dense mean ${rate(dense)}. Most graphs in both conditions have rate 0.`);
@@ -172,14 +179,14 @@ function renderStrip(): void {
   };
   (["sparse", "dense"] as const).forEach((cond, r) => {
     const base = top + rowH * (r + 1) - 12;
-    add("text", { x: 0, y: base - 4, class: "axis-label" }, cond === "sparse" ? "Sparse" : "Dense");
+    add("text", { x: 0, y: compact ? base - rowH + 34 : base - 4, class: "axis-label" }, cond === "sparse" ? "Sparse" : "Dense");
     add("line", { x1: left, x2: width - right, y1: base, y2: base, class: "axis" });
     const stacks = new Map<number, number>();
     const rows = data.graphs.filter((g) => g.condition === cond);
     const tallest = Math.max(...[...rows.reduce((m, g) => m.set(g.two_rate, (m.get(g.two_rate) ?? 0) + 1), new Map<number, number>()).values()]);
     const gap = Math.min(5.5, (rowH - 40) / tallest);
     const zeros = rows.filter((g) => g.two_rate === 0).length;
-    add("text", { x: left + 8, y: base - rowH + 34, class: "tick" }, `${zeros} graphs at 0`);
+    add("text", { x: compact ? width - 2 : left + 8, y: base - rowH + 34, class: "tick", "text-anchor": compact ? "end" : "start" }, `${zeros} graphs at 0`);
     rows.forEach((g) => {
       const n = stacks.get(g.two_rate) ?? 0;
       stacks.set(g.two_rate, n + 1);
@@ -189,11 +196,11 @@ function renderStrip(): void {
     });
     const m = data.summary.mean_rate[cond];
     add("line", { x1: x(m), x2: x(m), y1: base + 2, y2: base - rowH + 54, class: "mean" });
-    add("text", { x: x(m) + 4, y: base - rowH + 64, class: "mean-label" }, `mean ${rate(m)}`);
+    if (!compact) add("text", { x: x(m) + 4, y: base - rowH + 64, class: "mean-label" }, `mean ${rate(m)}`);
   });
   const axisY = top + rowH * 2 + 10;
   [0, max / 2, max].forEach((v) => add("text", { x: x(v), y: axisY + 14, class: "tick", "text-anchor": "middle" }, rate(v)));
-  add("text", { x: left, y: axisY + 36, class: "tick" }, "Rate of changed answers per graph");
+  add("text", { x: compact ? width / 2 : left, y: axisY + 36, class: "tick", "text-anchor": compact ? "middle" : "start" }, "Rate of changed answers per graph");
   $("#strip").replaceChildren(svg);
   const zeros = (c: string) => data.graphs.filter((g) => g.condition === c && g.two_discordant === 0).length;
   const legend: [string, string][] = [["Sparse mean rate", rate(data.summary.mean_rate.sparse)], ["Dense mean rate", rate(data.summary.mean_rate.dense)], ["Graph open on the bench", `${label(current)}, rate ${rate(current.two_rate)}`]];
@@ -227,6 +234,7 @@ function wireBench(): void {
   $("#pause").addEventListener("click", () => playback?.pause());
   $("#reset").addEventListener("click", () => playback?.reset());
   const motion = () => { $("#play").hidden = reducedMotion.matches; };
+  compactStrip.addEventListener("change", () => { if (current) renderStrip(); });
   motion();
   reducedMotion.addEventListener("change", motion);
   $("#export").addEventListener("click", () => {

@@ -90,6 +90,8 @@ figure { margin: 0; }
 .mean { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 3; }
 .axis-label, .mean-label, .tick { fill: var(--ink); font-size: 12px; }
 .tick { fill: var(--muted); }
+#strip .compact-strip { max-width: 28rem; }
+.compact-strip :is(.axis-label, .tick) { font-size: 13px; }
 
 .more { border-top: 1px solid var(--hair); padding: 1.5rem 0 3rem; display: grid; gap: 0.5rem; }
 details { border-bottom: 1px solid var(--hair); }
